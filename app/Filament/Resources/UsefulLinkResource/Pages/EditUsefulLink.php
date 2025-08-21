@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Filament\Resources\UsefulLinkResource\Pages;
+
+use App\Filament\Resources\UsefulLinkResource;
+use Filament\Actions;
+use Filament\Resources\Pages\EditRecord;
+
+class EditUsefulLink extends EditRecord
+{
+    protected static string $resource = UsefulLinkResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            // Actions\DeleteAction::make(),
+        ];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getUpdatedNotificationTitle(): ?string
+    {
+        return 'Useful Link updated successfully';
+    }
+}
